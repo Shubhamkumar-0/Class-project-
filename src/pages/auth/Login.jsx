@@ -24,7 +24,14 @@ export default function Login() {
       const user = await login(email, password);
       navigate(user.role === 'teacher' ? '/teacher/dashboard' : '/student/dashboard');
     } catch (err) {
-      setError('Invalid credentials.');
+      const { status, data } = err.response ?? {};
+      if (status === 401) {
+        setError('Invalid email or password.');
+      } else if (!status || (status === 500 && !data)) {
+        setError('Cannot reach the login server. Check your connection and try again.');
+      } else {
+        setError('Login is temporarily unavailable. Please try again later.');
+      }
     } finally {
       setIsLoading(false);
     }

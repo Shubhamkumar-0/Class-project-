@@ -34,7 +34,14 @@ export default function Register() {
       const user = await register(name, email, password, role);
       navigate(user.role === 'teacher' ? '/teacher/dashboard' : '/student/dashboard');
     } catch (err) {
-      setError('Registration failed. Please try again.');
+      const { status, data } = err.response ?? {};
+      if (status === 400 || status === 409) {
+        setError(data?.message || 'Check your registration details and try again.');
+      } else if (!status || (status === 500 && !data)) {
+        setError('Cannot reach the registration server. Check your connection and try again.');
+      } else {
+        setError('Registration is temporarily unavailable. Please try again later.');
+      }
     } finally {
       setIsLoading(false);
     }

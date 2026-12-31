@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios from './client';
 import { BASE_URL } from './config';
 
 // const API_BASE = '/api/teacher';

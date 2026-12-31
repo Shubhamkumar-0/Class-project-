@@ -4,7 +4,8 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { AuthProvider, useAuth } from "@/contexts/AuthContext";
+import { AuthProvider } from "@/contexts/AuthProvider";
+import { useAuth } from "@/contexts/AuthContext";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/auth/Login";
@@ -28,8 +29,18 @@ import Announcements from "./pages/shared/Announcements";
 const queryClient = new QueryClient();
 
 function ProtectedRoute({ children, role }) {
-  const { isAuthenticated, user, isLoading } = useAuth();
+  const { isAuthenticated, user, isLoading, sessionUnavailable, logout } = useAuth();
   if (isLoading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  if (sessionUnavailable && !isAuthenticated) {
+    return (
+      <main className="min-h-screen flex flex-col items-center justify-center gap-4 p-6 text-center">
+        <h1 className="text-xl font-semibold">We couldn’t verify your session</h1>
+        <p role="alert">Check your connection or try again in a moment.</p>
+        <button className="rounded-lg bg-primary px-5 py-2 text-primary-foreground" onClick={() => window.location.reload()}>Try again</button>
+        <button className="underline" onClick={logout}>Sign in again</button>
+      </main>
+    );
+  }
   if (!isAuthenticated) return <Navigate to="/login" />;
   if (role && user?.role !== role) return <Navigate to={user?.role === 'teacher' ? '/teacher/dashboard' : '/student/dashboard'} />;
   return <>{children}</>;
