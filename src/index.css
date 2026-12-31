@@ -1,5 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
 
+@import './public-pages.css';
+@import './classroom.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -126,21 +129,6 @@
 }
 
 @layer components {
-  .auth-page {
-    background: radial-gradient(ellipse at top left, hsl(var(--primary) / 0.09), transparent 65%), hsl(var(--background));
-  }
-
-  .auth-brand {
-    background: linear-gradient(125deg, #103448, #096860);
-  }
-
-  @media (min-width: 1024px) {
-    .auth-brand {
-      background: url('./pages/auth/campus.svg') center bottom / 100% auto no-repeat,
-        linear-gradient(160deg, #0d3043, #096663 58%, #42a393);
-    }
-  }
-
   .auth-form input:not([type="radio"]) {
     height: 2.875rem;
   }

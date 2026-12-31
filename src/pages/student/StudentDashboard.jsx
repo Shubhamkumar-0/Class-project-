@@ -63,28 +63,16 @@ export default function StudentDashboard() {
     },
   ];
 
-  const upcomingAssignments = [
-    { title: 'Linked List Implementation', class: 'Data Structures', dueIn: '2 days', progress: 60 },
-    { title: 'SQL Queries Practice', class: 'Database Management', dueIn: '4 days', progress: 20 },
-    { title: 'React Component Project', class: 'Web Development', dueIn: '1 week', progress: 0 },
-  ];
-
-  const enrolledClasses = [
-    { name: 'Data Structures', teacher: 'Dr. Priya Sharma', progress: 65, nextClass: 'Today, 10:00 AM' },
-    { name: 'Database Management', teacher: 'Prof. Amit Kumar', progress: 45, nextClass: 'Tomorrow, 2:00 PM' },
-    { name: 'Web Development', teacher: 'Dr. Sneha Gupta', progress: 80, nextClass: 'Wed, 11:00 AM' },
-  ];
-
   return (
     <div className="min-h-screen bg-background">
       <Navbar onMenuClick={() => setSidebarOpen(!sidebarOpen)} showMenuButton />
       <div className="flex">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-        <main className="flex-1 p-4 md:p-6 lg:p-8">
+        <main className="classroom dashboard min-w-0 flex-1 p-4 md:p-6 lg:p-8">
           {/* Welcome Section */}
-          <div className="mb-8 animate-fade-in">
+          <div className="welcome-panel welcome-student">
             <h1 className="font-display text-2xl md:text-3xl font-bold text-foreground">
-              Hello, {user?.name?.split(' ')[0]}! 📚
+              Hello, {user?.name?.split(' ')[0]}!
             </h1>
             <p className="text-muted-foreground mt-1">
               Keep up the great work! Here's your learning progress.
@@ -92,14 +80,14 @@ export default function StudentDashboard() {
           </div>
 
           {/* Stats Grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-            {stats.map((stat, index) => (
+          <div className="metrics">
+            {stats.map((stat) => (
               <Card
                 key={stat.title}
                 className="overflow-hidden transition-all duration-300 hover:shadow-card-hover"
               >
                 <CardContent className="p-4 md:p-6">
-                  <div className="flex items-start justify-between">
+                  <div className="metric-body">
                     <div>
                       <p className="text-xs md:text-sm font-medium text-muted-foreground">{stat.title}</p>
                       <p className="text-2xl md:text-3xl font-bold text-foreground mt-1">{stat.value}</p>
@@ -113,10 +101,10 @@ export default function StudentDashboard() {
             ))}
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-6">
+          <div className="dashboard-panels grid xl:grid-cols-2 gap-6">
             {/* Upcoming Assignments */}
             <Card>
-              <CardHeader className="flex flex-row items-center justify-between">
+              <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
                 <CardTitle className="font-display">Upcoming Assignments</CardTitle>
                 <Link to="/student/assignments">
                   <Button variant="ghost" size="sm">
@@ -133,7 +121,7 @@ export default function StudentDashboard() {
 
             {/* Enrolled Classes */}
             <Card>
-              <CardHeader className="flex flex-row items-center justify-between">
+              <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
                 <CardTitle className="font-display">My Classes</CardTitle>
                 <Link to="/student/classes">
                   <Button variant="ghost" size="sm">
@@ -150,7 +138,7 @@ export default function StudentDashboard() {
           </div>
 
           {/* Quick Actions */}
-          <Card className="mt-6">
+          <Card className="dashboard-actions mt-6">
             <CardContent className="pt-6">
               <div className="flex flex-wrap gap-3">
                 <Link to="/live/student/demo">

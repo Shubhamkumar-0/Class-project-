@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AuthLayout from './AuthLayout';
 import { CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Mail, Lock, Loader2 } from 'lucide-react';
+import { ArrowRight, Mail, Lock, Loader2 } from 'lucide-react';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -39,7 +39,7 @@ export default function Login() {
   };
 
   return (
-    <AuthLayout>
+    <AuthLayout variant="login">
       <CardHeader className="space-y-2 p-0 pb-6">
         <CardTitle className="text-2xl sm:text-3xl font-bold font-display">Welcome back</CardTitle>
         <CardDescription>Enter your credentials to access your account</CardDescription>
@@ -97,7 +97,7 @@ export default function Login() {
                 Signing in...
               </>
             ) : (
-              'Sign in'
+              <>Sign in <ArrowRight aria-hidden="true" /></>
             )}
           </Button>
           <p className="text-sm text-center text-muted-foreground">

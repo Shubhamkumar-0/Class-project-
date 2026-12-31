@@ -1,73 +1,65 @@
-import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-import { GraduationCap, BookOpen, Video, Users, ArrowRight } from 'lucide-react';
+﻿import { Link } from 'react-router-dom';
+import { ArrowRight, BookOpen, CalendarCheck, Check, ClipboardList, GraduationCap, Video } from 'lucide-react';
+import './landing.css';
+
+const features = [
+  [<Video key="live" />, 'Live learning'],
+  [<BookOpen key="books" />, 'Course resources'],
+  [<ClipboardList key="tasks" />, 'Timely feedback'],
+  [<CalendarCheck key="calendar" />, 'Attendance & progress'],
+];
 
 export default function Index() {
-  return (
-    <div className="min-h-screen bg-background">
-      {/* Hero */}
-      <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-teal-50 via-background to-sky-50" />
-        <nav className="relative z-10 flex items-center justify-between gap-3 p-4 sm:p-6 max-w-7xl mx-auto">
-          <div className="flex items-center gap-2">
-            <div className="flex size-8 shrink-0 sm:size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-              <GraduationCap className="h-6 w-6" />
-            </div>
-            <span className="font-display font-bold text-sm leading-tight sm:text-xl">Remote Classroom</span>
+  return <div className="landing">
+    <nav>
+      <b className="brand"><GraduationCap />Remote Classroom</b>
+      <div className="hidden lg:flex gap-7">
+        <a href="#learning">How it works</a>
+        <Link to="/preview/student">For students</Link>
+        <Link to="/preview/teacher">For teachers</Link>
+      </div>
+      <div className="flex gap-3">
+        <Link className="action" to="/login">Sign in</Link>
+        <Link className="action dark" to="/register">Explore classroom <ArrowRight /></Link>
+      </div>
+    </nav>
+    <main>
+      <section className="intro">
+        <div>
+          <small>● &nbsp; LEARNING WITHOUT DISTANCE</small>
+          <h1>Big possibilities.<br/>Every <span>classroom.</span></h1>
+          <p>Bring great teaching, accessible learning materials and a connected college experience to every student — wherever they learn.</p>
+          <div className="flex flex-wrap gap-3">
+            <Link className="action lime" to="/preview/student">Enter student workspace <ArrowRight /></Link>
+            <Link className="action" to="/preview/teacher">I’m a teacher</Link>
           </div>
-          <div className="flex items-center gap-1 sm:gap-3">
-            <Link to="/login"><Button variant="ghost" className="px-2 sm:px-4">Login</Button></Link>
-            <Link to="/register"><Button className="px-3 sm:px-4">Get Started</Button></Link>
-          </div>
-        </nav>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-6 py-16 md:py-24 text-center">
-          <h1 className="font-display text-4xl md:text-6xl !leading-[1.14] tracking-[-0.04em] font-bold text-foreground mb-6 animate-fade-in">
-            Quality Education for<br />
-            <span className="text-primary">Rural Colleges</span>
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 animate-slide-up">
-            Bridge the digital divide with our remote classroom platform. Live classes, study materials, assignments, and more - all in one place.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4 animate-slide-up">
-            <Link to="/register"><Button size="lg" className="gap-2">Start Learning <ArrowRight className="h-4 w-4" /></Button></Link>
-            <Link to="/login"><Button size="lg" variant="outline">I'm a Teacher</Button></Link>
-          </div>
+          <div className="mt-6 flex gap-2 text-xs items-center"><Check size={16}/>Explore the interactive prototype with sample data.</div>
         </div>
-      </div>
-
-      {/* Features */}
-      <div className="py-14 md:py-20 bg-muted/30">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="font-display text-3xl font-bold text-center mb-12">Everything You Need</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              { icon: Video, title: 'Live Classes', desc: 'Attend real-time video lectures with interactive features' },
-              { icon: BookOpen, title: 'Study Materials', desc: 'Access PDFs, videos, and resources anytime' },
-              { icon: Users, title: 'Collaboration', desc: 'Chat, raise hands, and engage with teachers' },
-            ].map((f, i) => (
-              <div key={i} className="bg-card border p-6 rounded-2xl shadow-card hover:shadow-card-hover transition-all hover:-translate-y-1">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary mb-4">
-                  <f.icon className="h-6 w-6" />
-                </div>
-                <h3 className="font-display font-semibold text-lg mb-2">{f.title}</h3>
-                <p className="text-muted-foreground">{f.desc}</p>
-              </div>
-            ))}
-          </div>
+        <figure>
+          <div><Video/><span><b>Learning, together.</b><br/>Live classes and flexible study.</span></div>
+          <strong>A classroom is more than<br/>four walls.</strong>
+        </figure>
+      </section>
+      <div className="benefits">{features.map(([icon,label]) => <div key={label}>{icon}{label}</div>)}</div>
+      <section id="learning">
+        <div className="flex flex-wrap gap-4 justify-between items-end mb-7">
+          <h2>A better rhythm<br/>for the learning day.</h2>
+          <p>From the next lecture to the last assignment, everything students and teachers need is organized in one place.</p>
         </div>
-      </div>
-
-      {/* CTA */}
-      <div className="py-20 text-center">
-        <h2 className="font-display text-3xl font-bold mb-4">Ready to Transform Education?</h2>
-        <p className="text-muted-foreground mb-8">Join thousands of students and teachers already using our platform.</p>
-        <Link to="/register"><Button size="lg">Get Started Free</Button></Link>
-      </div>
-
-      <footer className="border-t py-8 text-center text-sm text-muted-foreground">
-        <p>© 2024 Remote Classroom. Made for Rural Colleges.</p>
-      </footer>
-    </div>
-  );
+        <div className="grid md:grid-cols-3 gap-4">
+          {[
+            ['Pick up where you left off.', 'Find your next lesson, course materials and due dates in one place.', 'student', 'Explore student workspace'],
+            ['Teach with clarity.', 'Plan classes, share resources and review submissions in one focused workspace.', 'teacher', 'Explore teacher workspace'],
+            ['Stay on track.', 'See upcoming classes and deadlines, attendance and study progress.', 'student/attendance', 'View learning progress'],
+          ].map(([title,copy,path,label],i) => <Link key={title} to={'/preview/'+path}>
+            {features[i+1][0]}<h3>{title}</h3><p>{copy}</p><b>{label} <ArrowRight/></b>
+          </Link>)}
+        </div>
+      </section>
+      <section className="join"><div><h2>Make your next class count.</h2>One place to teach, learn and grow.</div>
+        <Link className="action lime" to="/register">Get started <ArrowRight/></Link>
+      </section>
+    </main>
+    <footer><b className="brand"><GraduationCap/>Remote Classroom</b>Connected education for rural colleges.</footer>
+  </div>;
 }

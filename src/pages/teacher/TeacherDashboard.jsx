@@ -73,22 +73,16 @@ export default function TeacherDashboard() {
     // { label: 'Start Live Class', icon: Video, to: '/live/teacher/demo', color: 'bg-success' }, // Use dynamic link in class
   ];
 
-  const recentClasses = [
-    { name: 'Data Structures', students: 45, lastActive: '2 hours ago' },
-    { name: 'Database Management', students: 38, lastActive: '1 day ago' },
-    { name: 'Web Development', students: 52, lastActive: '3 days ago' },
-  ];
-
   return (
     <div className="min-h-screen bg-background">
       <Navbar onMenuClick={() => setSidebarOpen(!sidebarOpen)} showMenuButton />
       <div className="flex">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-        <main className="flex-1 p-4 md:p-6 lg:p-8">
+        <main className="classroom dashboard min-w-0 flex-1 p-4 md:p-6 lg:p-8">
           {/* Welcome Section */}
-          <div className="mb-8 animate-fade-in">
+          <div className="welcome-panel welcome-teacher">
             <h1 className="font-display text-2xl md:text-3xl font-bold text-foreground">
-              Welcome back, {user?.name?.split(' ')[0]}! 👋
+              Welcome back, {user?.name?.split(' ')[0]}!
             </h1>
             <p className="text-muted-foreground mt-1">
               Here's what's happening with your classes today.
@@ -96,7 +90,7 @@ export default function TeacherDashboard() {
           </div>
 
           {/* Stats Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div className="metrics">
             {stats.map((stat, index) => (
               <Card
                 key={stat.title}
@@ -104,7 +98,7 @@ export default function TeacherDashboard() {
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 <CardContent className="p-6">
-                  <div className="flex items-start justify-between">
+                  <div className="metric-body">
                     <div>
                       <p className="text-sm font-medium text-muted-foreground">{stat.title}</p>
                       <p className="text-3xl font-bold text-foreground mt-1">{stat.value}</p>
@@ -122,9 +116,9 @@ export default function TeacherDashboard() {
             ))}
           </div>
 
-          <div className="grid lg:grid-cols-3 gap-6">
+          <div className="dashboard-panels grid xl:grid-cols-3 gap-6">
             {/* Quick Actions */}
-            <Card className="lg:col-span-1">
+            <Card className="xl:col-span-1">
               <CardHeader>
                 <CardTitle className="font-display">Quick Actions</CardTitle>
               </CardHeader>
@@ -147,8 +141,8 @@ export default function TeacherDashboard() {
             </Card>
 
             {/* Recent Classes - Now dynamic or links to My Classes */}
-            <Card className="lg:col-span-2">
-              <CardHeader className="flex flex-row items-center justify-between">
+            <Card className="xl:col-span-2">
+              <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
                 <CardTitle className="font-display">My Classes</CardTitle>
                 <Link to="/teacher/classes">
                   <Button variant="ghost" size="sm">

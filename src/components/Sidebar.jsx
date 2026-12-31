@@ -57,7 +57,7 @@ export function Sidebar({ isOpen, onClose }) {
       {/* Sidebar */}
       <aside
         className={cn(
-          'fixed left-0 top-16 z-50 h-[calc(100vh-4rem)] w-64 bg-sidebar text-sidebar-foreground transition-transform duration-300 ease-in-out md:sticky md:translate-x-0',
+          'classroom-sidebar shrink-0 overflow-y-auto fixed left-0 top-16 z-50 h-[calc(100vh-4rem)] w-64 bg-sidebar text-sidebar-foreground transition-transform duration-300 ease-in-out md:sticky md:translate-x-0',
           isOpen ? 'translate-x-0' : '-translate-x-full'
         )}
       >
@@ -76,12 +76,13 @@ export function Sidebar({ isOpen, onClose }) {
           </div>
 
           {/* Navigation */}
-          <nav className="flex-1 space-y-1 px-3 py-4">
+          <nav className="flex-1 space-y-2 px-4 py-6">
             {links.map((link) => {
               const isActive = location.pathname === link.to;
               return (
                 <Link
                   key={link.to}
+                  aria-current={isActive ? "page" : undefined}
                   to={link.to}
                   onClick={onClose}
                   className={cn(

@@ -7,7 +7,7 @@ import { Label } from '@/components/ui/label';
 import AuthLayout from './AuthLayout';
 import { CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Mail, Lock, User, Loader2, BookOpen, Users } from 'lucide-react';
+import { ArrowRight, Mail, Lock, User, Loader2, BookOpen, Users } from 'lucide-react';
 
 export default function Register() {
   const [name, setName] = useState('');
@@ -49,7 +49,7 @@ export default function Register() {
   };
 
   return (
-    <AuthLayout>
+    <AuthLayout variant="register">
       <CardHeader className="space-y-2 p-0 pb-6">
         <CardTitle className="text-2xl sm:text-3xl font-bold font-display">Create an account</CardTitle>
         <CardDescription>Join our remote learning community</CardDescription>
@@ -173,7 +173,7 @@ export default function Register() {
                 Creating account...
               </>
             ) : (
-              'Create account'
+              <>Create account <ArrowRight aria-hidden="true" /></>
             )}
           </Button>
           <p className="text-sm text-center text-muted-foreground">

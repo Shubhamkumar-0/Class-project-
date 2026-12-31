@@ -1,0 +1,15 @@
+﻿.auth-page { min-height:100dvh; display:grid; grid-template-columns:1fr 1fr; align-items:center; --primary:165 45% 16% }
+.auth-brand { background:linear-gradient(#0d342d80,#0d342da8),url('/classmates.png') 60% center/cover; color:white; align-self:stretch; display:flex; flex-direction:column; justify-content:space-between; padding:6.5% }
+.auth-brand h1 { font-size:clamp(36px,3.9vw,65px) }
+.auth-form { width:min(80%,410px); margin:40px auto; font-size:13px }
+.auth-form h3 { font-size:32px; margin:24px 0 10px }
+.auth-form input { background:white; height:43px; border-radius:6px }
+.auth-form a { color:#193e35; font-weight:700 }
+.auth-form a:hover { text-decoration:underline }
+.auth-form button[type=submit] { border-radius:7px }
+@media(max-width:760px){
+ .auth-page { display:block }
+ .auth-brand { gap:36px }
+ .auth-brand small { display:none }
+ .auth-form { width:88%; margin:0 auto; padding:32px 0 }
+}
