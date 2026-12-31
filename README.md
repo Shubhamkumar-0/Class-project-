@@ -4,7 +4,20 @@
 
 [**Open the website**](https://class-project-swart.vercel.app/) · [Create an account](https://class-project-swart.vercel.app/register) · [Sign in](https://class-project-swart.vercel.app/login) · [API status](https://class-project-rbe0.onrender.com/)
 
-[Walkthrough](#walkthrough) · [Local setup](#local-setup) · [Configuration](#configuration) · [Deployment](#deployment) · [API reference](#api-reference) · [Troubleshooting](#troubleshooting)
+[Interactive demo](#interactive-demo) · [Walkthrough](#walkthrough) · [Local setup](#local-setup) · [Configuration](#configuration) · [Deployment](#deployment) · [API reference](#api-reference) · [Troubleshooting](#troubleshooting)
+
+## Interactive demo
+
+Explore both workspaces without signing in. Choose a role on the homepage or open a local link below while Vite is running.
+
+| Homepage button | Local preview | Try it |
+| --- | --- | --- |
+| **Enter student workspace** | [Student overview](http://localhost:5173/preview/student) | Open **My classes**, choose a course, mark a lesson complete and check **Attendance**. |
+| **I’m a teacher** | [Teacher overview](http://localhost:5173/preview/teacher) | Open **Manage classes** to add a class, then go to **Assignments** and select **Create assignment**. |
+
+The demo uses sample data. Refreshing the page resets changes. To save coursework, upload files or join a live session, sign in and use the [account walkthrough](#walkthrough).
+
+To run just the demo from a cloned repository, run `npm ci` and then `npm run dev` in the repository root. No API server or MongoDB setup is needed. If Vite assigns a different port, use the URL it prints.
 
 ## Walkthrough
 
@@ -12,7 +25,7 @@ To try both sides of a classroom, use two accounts in separate browser profiles.
 
 1. **Create a class.** Register as a teacher, open the [teacher dashboard](https://class-project-swart.vercel.app/teacher/dashboard) and select **Create Class**. Copy the class code.
 2. **Join the class.** Register as a student with a different email. From the [student dashboard](https://class-project-swart.vercel.app/student/dashboard), open **My Classes** and enter the code.
-3. **Share coursework.** As the teacher, upload a PDF and create an assignment for the class. As the student, open **Materials** and **Assignments** to find them.
+3. **Share coursework.** As the teacher, upload a PDF and create an assignment for the class. As the student, open **Study materials** and **Assignments** to find them.
 4. **Review the submission.** Submit a file from the student account, then open **View Submissions** from the teacher account.
 5. **Check attendance.** Mark attendance as the teacher and review the record from the student account.
 
@@ -36,7 +49,7 @@ Dashboard links require sign-in with the matching role.
 
 ## Local setup
 
-Install **Git**, **Node.js 22.12+** and **npm**. Use a running local MongoDB instance or a MongoDB Atlas database.
+Install **Git**, **Node.js 22.12+** and **npm**. For the full app with accounts and saved coursework, use a running local MongoDB instance or a MongoDB Atlas database.
 
 ### 1. Clone and install
 
