@@ -25,6 +25,7 @@ import StudentAssignments from "./pages/student/StudentAssignments";
 import AttendanceReport from "./pages/student/AttendanceReport";
 import LiveClassStudent from "./pages/student/LiveClassStudent";
 import Announcements from "./pages/shared/Announcements";
+import Profile from "./pages/shared/Profile";
 
 const queryClient = new QueryClient();
 
@@ -66,6 +67,7 @@ function AppRoutes() {
       <Route path="/student/assignments" element={<ProtectedRoute role="student"><StudentAssignments /></ProtectedRoute>} />
       <Route path="/student/attendance" element={<ProtectedRoute role="student"><AttendanceReport /></ProtectedRoute>} />
       <Route path="/live/student/:classId" element={<ProtectedRoute role="student"><LiveClassStudent /></ProtectedRoute>} />
+      <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
       <Route path="/announcements" element={<ProtectedRoute><Announcements /></ProtectedRoute>} />
       <Route path="/class/:id" element={<ProtectedRoute><ClassList /></ProtectedRoute>} />
       <Route path="*" element={<NotFound />} />
