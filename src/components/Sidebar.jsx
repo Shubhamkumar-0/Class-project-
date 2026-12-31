@@ -19,8 +19,8 @@ import { Button } from '@/components/ui/button';
 
 
 const teacherLinks = [
-  { to: '/teacher/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { to: '/teacher/classes', icon: BookOpen, label: 'My Classes' },
+  { to: '/teacher/dashboard', icon: LayoutDashboard, label: 'Overview' },
+  { to: '/teacher/classes', icon: BookOpen, label: 'Manage classes' },
   { to: '/teacher/create-class', icon: Users, label: 'Create Class' },
   { to: '/teacher/upload-material', icon: Upload, label: 'Upload Material' },
   { to: '/teacher/create-assignment', icon: ClipboardList, label: 'Create Assignment' },
@@ -30,9 +30,9 @@ const teacherLinks = [
 ];
 
 const studentLinks = [
-  { to: '/student/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+  { to: '/student/dashboard', icon: LayoutDashboard, label: 'Overview' },
   { to: '/student/classes', icon: BookOpen, label: 'My Classes' },
-  { to: '/student/materials', icon: FileText, label: 'Materials' },
+  { to: '/student/materials', icon: FileText, label: 'Study materials' },
   { to: '/student/assignments', icon: ClipboardList, label: 'Assignments' },
   { to: '/student/attendance', icon: Calendar, label: 'Attendance' },
   { to: '/announcements', icon: Megaphone, label: 'Announcements' },
@@ -75,8 +75,9 @@ export function Sidebar({ isOpen, onClose }) {
             </Button>
           </div>
 
-          {/* Navigation */}
-          <nav className="flex-1 space-y-2 px-4 py-6">
+          <div className="mx-4 mt-5 rounded-lg border border-white/20 p-4 font-semibold capitalize">{user?.role} workspace</div>
+          <small className="px-5 pt-6 text-xs tracking-widest opacity-70">WORKSPACE</small>
+          <nav className="flex-1 space-y-2 px-4 py-3">
             {links.map((link) => {
               const isActive = location.pathname === link.to;
               return (
@@ -98,6 +99,7 @@ export function Sidebar({ isOpen, onClose }) {
               );
             })}
           </nav>
+          <Link to="/" className="p-5 text-sm">? Back to website</Link>
 
           {/* Live class quick access - Commented out demo link to clean UI 
           <div className="border-t border-sidebar-border p-4">

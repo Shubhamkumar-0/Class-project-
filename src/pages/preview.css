@@ -1,0 +1,76 @@
+﻿.preview {
+  --pine:#173c34;
+  --lime:#e2f681;
+  display:grid;
+  grid-template-columns:216px minmax(0,1fr);
+  min-height:100dvh;
+  color:#18292b;
+  background:#f3f5ee;
+  font:13px/1.55 Inter,Arial,sans-serif;
+}
+.preview aside { background:var(--pine); color:white; padding:18px 15px; display:flex; flex-direction:column; gap:6px; height:100dvh; position:sticky; top:0; overflow:auto }
+.preview svg { width:17px; height:17px; flex-shrink:0 }
+.preview aside a { display:flex; align-items:center; gap:10px; border-radius:8px; padding:11px 12px }
+.preview aside .brand { padding:6px 0; font-size:16px }
+.preview .brand svg { width:32px; height:32px; background:var(--lime); color:var(--pine) }
+.preview .switch { margin:16px 0; border:1px solid #ffffff24; font-weight:600; justify-content:space-between }
+.preview small { font-size:10px; letter-spacing:.06em; opacity:.78 }
+.preview aside small { margin:8px 10px }
+.preview aside a:hover { background:#ffffff14 }
+.preview aside a.selected,.preview .course-banner .go { background:var(--lime); color:var(--pine); font-weight:600 }
+.preview header,.preview .row,.preview .course-banner,.preview .week { display:flex; align-items:center; justify-content:space-between; gap:12px }
+.preview header { height:70px; padding:0 2vw; background:#fcfcf7; border-bottom:1px solid #e6e8df }
+.preview header input { margin-left:auto; background:#eff2ea; width:min(35%,210px); min-width:0; border-radius:8px; padding:10px }
+.preview .avatar { background:#efdcb9; padding:9px; border-radius:50%; font-weight:600 }
+.preview main { padding:clamp(16px,2.2vw,40px); max-width:1500px; margin:auto }
+.preview :is(h1,h2,h3) { font-family:'Plus Jakarta Sans',Arial,sans-serif; font-weight:700; line-height:1.2; letter-spacing:-.05em }
+.preview h1 { font-size:clamp(26px,2.4vw,40px) }
+.preview h2 { font-size:clamp(23px,2vw,32px); margin:8px 0 }
+.preview h3 { font-size:18px }
+.preview p { opacity:.8; margin:6px 0 18px }
+.preview .row { flex-wrap:wrap; margin:18px 0 }
+.preview main>.row:first-child,.preview .box>.row:first-child { margin-top:0; margin-bottom:10px }
+.preview .columns { display:grid; grid-template-columns:minmax(0,2fr) minmax(285px,1fr); gap:20px; margin-top:22px }
+.preview .columns>* { min-width:0 }
+.preview .box,.preview .course-grid>a { padding:20px; background:white; border-radius:14px; border:1px solid #e6eae1; margin-bottom:18px }
+.preview .line { display:block; padding:15px 0; border:0; border-bottom:1px solid #edf0eb; margin-bottom:6px; font-weight:500 }
+.preview .line:hover,.preview main a:hover { text-decoration:underline }
+.preview .course-banner { background:linear-gradient(90deg,var(--pine) 65%,#dbe8bd 65%); color:white; padding:26px; border-radius:14px; margin:18px 0 24px }
+.preview .course-banner>div { width:65% }
+.preview .course-banner>svg,.preview .cover svg { width:74px; height:74px; padding:15px; background:#ffffff57; border-radius:16px; stroke-width:1.35; color:var(--pine); box-shadow:9px 12px #23342118; transform:rotate(-9deg) }
+.preview .course-banner>svg { margin-right:10% }
+.preview button,.preview .go { display:inline-flex; align-items:center; background:white; border:1px solid #dde3d8; font-weight:600; border-radius:7px; padding:9px 13px; cursor:pointer }
+.preview .go { background:var(--pine); color:white; border-color:transparent }
+.preview button:hover { filter:brightness(.92) }
+.preview .course-grid,.preview .numbers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
+.preview .course-grid>a { padding:0; overflow:hidden; font-size:11px; margin:0 }
+.preview .course-grid h3 { font-size:15px; margin:5px 0 }
+.preview .empty:not(:only-child) { display:none }
+.preview .cover { background:radial-gradient(ellipse at top left,transparent 55%,#ffffff4a 56%,transparent 57%),#dbe8bc; padding:24px; display:grid; justify-items:center }
+.preview article.cover { justify-items:start; padding:clamp(20px,4vw,64px); border-radius:12px }
+.preview .course-grid a:nth-child(4n+2) .cover { background-color:#c9dfec }
+.preview .course-grid a:nth-child(4n+3) .cover { background-color:#f2d8aa }
+.preview .course-grid a:nth-child(4n) .cover { background-color:#e3d9f2 }
+.preview progress { display:block; width:100%; margin:12px 0 5px; height:6px; accent-color:#638b40 }
+.preview table { width:100%; text-align:left; white-space:nowrap; font-size:12px }
+.preview :is(th,td) { padding:12px; border-bottom:1px solid #edf0eb }
+.preview th { background:#f7f8f3; text-transform:uppercase; font-size:10px; letter-spacing:.06em }
+.preview mark { background:#edf5da; padding:4px 8px; border-radius:5px }
+.preview .week span { padding:8px 3%; text-align:center; border-radius:6px }
+.preview .week span:nth-child(4) { background:var(--pine); color:white }
+.preview .circle { font-size:18px; padding:12px; border:6px solid #8fae65; border-radius:50% }
+.preview .overlay { position:fixed; inset:0; background:#173c3499; display:grid; place-items:center; z-index:60 }
+.preview form.box { width:min(92vw,460px); padding:28px; max-height:90dvh; overflow:auto }
+.preview form :is(label,input,select) { display:block; width:100%; margin:12px 0 }
+.preview form :is(input,select) { border:1px solid #dce2d7; padding:10px; border-radius:6px }
+@media(max-width:1100px){ .preview .columns { grid-template-columns:100% } }
+@media(max-width:767px){
+  .preview { grid-template-columns:100% }
+  .preview aside { display:none }
+  .preview aside.shown { display:flex; position:fixed; top:70px; height:calc(100dvh - 70px); z-index:20 }
+  .preview header { position:sticky; top:0; z-index:21; font-size:11px; gap:6px }
+  .preview .course-grid,.preview .numbers { grid-template-columns:1fr }
+  .preview .box { padding:14px }
+  .preview .course-banner { padding:16px }
+  .preview .course-banner>svg { margin:0; width:56px; height:56px }
+}

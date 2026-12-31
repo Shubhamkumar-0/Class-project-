@@ -1,19 +1,19 @@
-﻿import { useState } from 'react';
+import { useState, createElement } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
-import * as Icons from 'lucide-react';
+import { LayoutDashboard, BookOpen, Video, FileText, ClipboardList, Calendar, Megaphone, Network, Code, Sigma, PanelsTopLeft, GraduationCap, ArrowRightLeft, LogOut, Menu, Bell } from 'lucide-react';
 import './preview.css';
 
 const menu = {
-  overview: ['Overview', Icons.LayoutDashboard],
-  classes: ['My classes', Icons.BookOpen],
-  live: ['Live classroom', Icons.Video],
-  materials: ['Study materials', Icons.FileText],
-  assignments: ['Assignments', Icons.ClipboardList],
-  attendance: ['Attendance', Icons.Calendar],
-  announcements: ['Announcements', Icons.Megaphone],
+  overview: ['Overview', LayoutDashboard],
+  classes: ['My classes', BookOpen],
+  live: ['Live classroom', Video],
+  materials: ['Study materials', FileText],
+  assignments: ['Assignments', ClipboardList],
+  attendance: ['Attendance', Calendar],
+  announcements: ['Announcements', Megaphone],
 };
 const courses = ['Computer Networks','Database Management','Discrete Mathematics','Web Development'];
-const symbols = [Icons.Network,Icons.Code,Icons.Sigma,Icons.PanelsTopLeft];
+const symbols = [Network,Code,Sigma,PanelsTopLeft];
 const lessons = [
   ['Introduction and key concepts','Review the core vocabulary and identify the problems this subject helps you solve. Write down two everyday examples.'],
   ['Core principles','Compare the examples from the introduction. Which rules apply to both?'],
@@ -44,7 +44,11 @@ export default function Preview() {
   const page = Object.hasOwn(menu,section) ? section : 'overview';
   const title = teacher && page==='classes' ? 'Manage classes' : menu[page][0];
   const overview = page==='overview';
-  const progress = i => Math.min(100, [56,40,75,32][i] + done.filter(x=>x.startsWith(i+'-')).length*25 || 0);
+  const progress = i => {
+    const start = [56,40,75,32][i] || 0;
+    const completed = done.filter(x=>x.startsWith(i+'-')).length;
+    return Math.round(start + (100-start)*completed/lessons.length);
+  };
   const match = name => name.toLowerCase().includes(search.toLowerCase());
   const create = modal==='Create assignment' || modal==='New class';
   function submit(e) {
@@ -61,18 +65,18 @@ export default function Preview() {
   }
   const banner = <div className="course-banner">
     <div><small>{overview ? teacher?'NEXT LIVE CLASS':'CONTINUE LEARNING':'CS 301'}</small>
-      <h2>{current}</h2><p>Prof. A. Sharma · 12 lessons</p>
+      <h2>{current}</h2><p>Prof. A. Sharma · 4 lessons</p>
       <Link className="go" to={base+(teacher?'live':'classes/'+index+'-0')}>{teacher?'Start session':'Resume lesson'} →</Link>
-    </div><Icons.Network/>
+    </div><Network/>
   </div>;
   const cards = <div className="course-grid">
     {classes.map((name,i)=>{
-      const Symbol = symbols[i%4];
+      const CourseIcon = symbols[i%4];
       if (overview ? i>2 : !match(name) || (filter!=='All' && (filter==='Completed')!==(progress(i)===100))) return null;
       return <Link key={i} to={base+'classes/'+i}>
-        <div className="cover"><Symbol/></div>
+        <div className="cover">{createElement(CourseIcon)}</div>
         <div className="p-4"><small>CS {301+i}</small><h3>{name}</h3>Prof. A. Sharma
-          <progress max="100" value={progress(i)}/>{12+i} lessons · {progress(i)}%
+          <progress max="100" value={progress(i)}/>{lessons.length} lessons · {progress(i)}%
         </div>
       </Link>;
     })}
@@ -88,16 +92,16 @@ export default function Preview() {
     {lessons.map(([name],i)=><Link className="line" key={name} to={base+'classes/'+index+'-'+i}>{done.includes(index+'-'+i)?'✓':'▷'} Module {i+1} · {name} ›</Link>)}</div>;
   return <div className="preview">
     <aside className={open?'shown':''}>
-      <Link className="brand" to="/"><Icons.GraduationCap/>Remote Classroom</Link>
-      <Link className="switch" to={teacher?'/preview/student':'/preview/teacher'}>{teacher?'Teacher':'Student'} workspace <Icons.ArrowRightLeft/></Link>
+      <Link className="brand" to="/"><GraduationCap/>Remote Classroom</Link>
+      <Link className="switch" to={teacher?'/preview/student':'/preview/teacher'}>{teacher?'Teacher':'Student'} workspace <ArrowRightLeft/></Link>
       <small>WORKSPACE</small>
-      {Object.entries(menu).map(([key,[label,Icon]])=><Link key={key} onClick={()=>{setOpen(false);setSearch('');setFilter('All')}} className={key===page?'selected':''} to={base+key}><Icon/>{teacher&&key==='classes'?'Manage classes':label}</Link>)}
-      <Link className="mt-auto" to="/"><Icons.LogOut/>Back to website</Link><small>Prototype · Sample data</small>
+      {Object.entries(menu).map(([key,[label,Icon]])=><Link key={key} onClick={()=>{setOpen(false);setSearch('');setFilter('All')}} className={key===page?'selected':''} to={base+key}>{createElement(Icon)}{teacher&&key==='classes'?'Manage classes':label}</Link>)}
+      <Link className="mt-auto" to="/"><LogOut/>Back to website</Link><small>Prototype · Sample data</small>
     </aside>
     <div className="min-w-0">
-      <header><button className="md:hidden" onClick={()=>setOpen(!open)} aria-label="Menu"><Icons.Menu/></button>
+      <header><button className="md:hidden" onClick={()=>setOpen(!open)} aria-label="Menu"><Menu/></button>
         <b>{title}</b><input aria-label="Search classes" placeholder="Search classes…" value={search} onChange={e=>{setSearch(e.target.value);setFilter('All');if(page!=='classes'||item) navigate(base+'classes')}}/>
-        <Link aria-label="Announcements" to={base+'announcements'}><Icons.Bell/></Link><Link className="avatar" to="/login">{teacher?'AS':'SK'}</Link>
+        <Link aria-label="Announcements" to={base+'announcements'}><Bell/></Link><Link className="avatar" to="/login">{teacher?'AS':'SK'}</Link>
       </header>
       <main>
         <div className="row">
@@ -147,7 +151,7 @@ export default function Preview() {
     {modal && <div className="overlay" onClick={()=>setModal('')}><form role="dialog" aria-label={modal} className="box" onClick={e=>e.stopPropagation()} onSubmit={submit}>
       <h3>{modal}</h3>
       {create?<><label>Title<input name="title" required/></label>
-        {modal==='Create assignment' && <><label>Class<select name="course">{classes.map(c=><option key={c}>{c}</option>)}</select></label><label>Due date<input name="date" type="date" required/></label></>}</>
+        {modal==='Create assignment' && <><label>Class<select name="course">{classes.map(c=><option key={c}>{c}</option>)}</select></label><label>Due date<input name="date" type="date" required/></label></>}
       </>:<p>{tasks.find(t=>t[0]===modal)?.slice(1).join(' · ')}<br/>This is a sample preview. <Link to="/login">Sign in to access your classroom.</Link></p>}
       <div className="row"><button type="button" onClick={()=>setModal('')}>{create?'Cancel':'Close'}</button>{create&&<button className="go">{modal}</button>}</div>
     </form></div>}

@@ -3,48 +3,35 @@
   border-color: #e0e7df;
 }
 .classroom-nav a[href="/"] span {
-  font: 600 1.45rem Georgia, serif;
+  font: 700 1.1rem 'Plus Jakarta Sans', sans-serif;
   letter-spacing: -.04em;
   color: #123a39;
 }
 .classroom-sidebar {
   --sidebar-foreground: 160 26% 89%;
   --sidebar-accent: 171 45% 22%;
-  background: linear-gradient(160deg, #123e40, #092e32);
+  background: #173c34;
 }
 .classroom-sidebar nav a { padding: .8rem .9rem; border-radius: .85rem; }
 .classroom-sidebar nav a[aria-current] {
-  background: #c8f2de;
+  background: #e2f681;
   color: #093f39;
   font-weight: 600;
   box-shadow: none;
 }
 .classroom {
-  background: #fafaf5;
+  background: #f3f5ee;
   color: #103735;
   min-height: calc(100dvh - 4rem);
 }
 .classroom h1, .classroom h3 {
-  font: 500 clamp(2rem, 3.35vw, 3.25rem)/1.1 Georgia, serif;
+  font: 700 clamp(1.8rem, 2.4vw, 2.5rem)/1.1 'Plus Jakarta Sans', sans-serif;
   letter-spacing: -.045em;
   color: #123a39;
   overflow-wrap: anywhere;
 }
 .classroom h3 { font-size: 1.6rem; }
-.welcome-panel {
-  padding: 2rem 22% 2rem 2rem;
-  border-radius: 1.5rem;
-  margin-bottom: 1.5rem;
-}
-.welcome-student {
-  background: radial-gradient(circle at 100% 120%, #ffcb6e 0 9%, transparent 9.2%),
-    radial-gradient(circle at 96% 135%, #0b7566 0 16%, transparent 16.2%),
-    linear-gradient(105deg, #dbf5e8, #bfe6da);
-}
-.welcome-teacher {
-  background: linear-gradient(90deg, #fff2d8 55%, transparent),
-    repeating-linear-gradient(115deg, #efae6a 0 22px, #fff2d8 22px 38px, #f7ce93 38px 60px);
-}
+.welcome-panel { margin-bottom: 1.5rem; }
 .welcome-panel p { color: #385854; margin-top: .65rem; line-height: 1.55; }
 .metrics {
   display: grid;
@@ -52,19 +39,10 @@
   gap: 1rem;
   margin-bottom: 1.5rem;
 }
-.metrics > div {
-  background: #def3ea;
-  color: #0c6959;
-  border-radius: 1.2rem;
-  border: none;
-  box-shadow: none;
-}
-.metrics > div:nth-child(2) { background: #fff0d3; color: #955112; }
-.metrics > div:nth-child(3) { background: #edeafd; color: #5545a0; }
-.metrics > div:nth-child(4) { background: #dfeffc; color: #245c89; }
+.metrics > div { background:white; border:1px solid #e6eae1; box-shadow:none; border-radius:14px; }
 .metrics > div > div { padding: 1.2rem; }
-.metric-body { display: flex; flex-direction: column-reverse; gap: .85rem; }
-.metric-body > div:last-child { background: #ffffffcb; color: inherit; width: 2.45rem; height: 2.45rem; }
+.metric-body { display: flex; justify-content: space-between; gap: .85rem; }
+.metric-body > div:last-child { background: #edf2e4; color: inherit; width: 2.45rem; height: 2.45rem; }
 .metric-body svg { max-width: 1.25rem; }
 .metric-body p { color: #304650; }
 .metric-body p:nth-child(2) { font-size: 2rem; color: #123539; letter-spacing: -.045em; }
@@ -90,7 +68,7 @@
   border-right: 5px solid #ffd488;
 }
 .identity > span { margin: 0 auto 1.25rem; }
-.identity h2 { font: 2rem Georgia, serif; }
+.identity h2 { font: 2rem 'Plus Jakarta Sans', sans-serif; }
 @media (max-width: 1000px) {
   .classroom .profile-card { grid-template-columns: minmax(0, 1fr); }
   .identity { border: none; border-bottom: 4px solid #ffd488; padding: 2rem 1rem; }
@@ -102,7 +80,7 @@
 }
 @media (max-width: 639px) {
   .welcome-panel { padding: 1.35rem 18% 1.35rem 1.25rem; }
-  .welcome-teacher { background: #fff2d8; }
+  
   .welcome-panel p { font-size: .875rem; }
   .metrics { gap: .65rem; }
   .metrics > div > div { padding: .9rem; }
